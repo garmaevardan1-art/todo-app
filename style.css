@@ -29,3 +29,7 @@ button {
     color: white;
     border: none;
 }
+/* Added responsive design */
+@media (max-width: 600px) {
+    li { width: 95%; }
+}
