@@ -7,6 +7,15 @@ function addTask() {
         const taskText = document.createElement('span');
         taskText.textContent = input.value;
         
+        const editBtn = document.createElement('button');
+        editBtn.textContent = 'Редактировать';
+        editBtn.onclick = function() {
+            const newText = prompt('Введите новую задачу:', taskText.textContent);
+            if(newText && newText.trim()) {
+                taskText.textContent = newText;
+            }
+        };
+        
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Удалить';
         deleteBtn.onclick = function() {
@@ -14,6 +23,7 @@ function addTask() {
         };
         
         newItem.appendChild(taskText);
+        newItem.appendChild(editBtn);
         newItem.appendChild(deleteBtn);
         taskList.appendChild(newItem);
         input.value = '';
