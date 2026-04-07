@@ -3,7 +3,18 @@ function addTask() {
     if(input.value.trim()) {
         const taskList = document.getElementById('taskList');
         const newItem = document.createElement('li');
-        newItem.textContent = input.value;
+        
+        const taskText = document.createElement('span');
+        taskText.textContent = input.value;
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Удалить';
+        deleteBtn.onclick = function() {
+            taskList.removeChild(newItem);
+        };
+        
+        newItem.appendChild(taskText);
+        newItem.appendChild(deleteBtn);
         taskList.appendChild(newItem);
         input.value = '';
     }
