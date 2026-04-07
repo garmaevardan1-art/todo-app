@@ -33,3 +33,7 @@ button {
 @media (max-width: 600px) {
     li { width: 95%; }
 }
+/* Added responsive design */
+@media (max-width: 600px) {
+    li { width: 95%; }
+}
